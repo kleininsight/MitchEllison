@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+---
+{# County / area guide. Content comes from content/areas/*.md, edited in /admin/. #}
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><a href="/region/">Our Region</a> · {{ county }}</p>
+    <h1>{{ title }}</h1>
+    {%- if summary %}<p class="page-intro">{{ summary }}</p>{% endif %}
+  </div>
+</header>
+<section class="section-space container area-layout">
+  <div class="prose reveal">
+    {{ content | safe }}
+    {% pending "Local perspective" %}Mitch's own perspective on {{ title }}: favourite communities, what buyers ask about, and what makes it distinct.{% endpending %}
+  </div>
+  <aside class="area-aside reveal" aria-label="Communities">
+    {%- if communities %}
+    <h2>Communities</h2>
+    <ul>{% for c in communities %}<li>{{ c }}</li>{% endfor %}</ul>
+    {%- endif %}
+    <h2>Other counties</h2>
+    <ul>
+      {%- for area in collections.areas %}{% if area.url != page.url %}<li><a href="{{ area.url }}">{{ area.data.title }}</a></li>{% endif %}{% endfor %}
+    </ul>
+  </aside>
+</section>
+{% include "partials/cta-band.njk" %}

@@ -1,0 +1,24 @@
+{
+  "name": "Running Rabbit Realty",
+  "agent": "Mitch Ellison",
+  "tagline": "Your Next Move. A Clearer Path.",
+  "description": "Running Rabbit Realty. A clearer path to buying, selling, and investing in Northern California real estate.",
+  "url": "https://kleininsight.github.io/MitchEllison/",
+  "noindex": true,
+  "showPendingNotes": true,
+  "shareImage": "assets/foothills-home.jpg",
+  "regions": ["Sacramento", "Placer", "El Dorado"],
+  "contact": {
+    "phone": "",
+    "email": ""
+  },
+  "license": {
+    "agentDre": "",
+    "brokerage": "",
+    "brokerageDre": ""
+  },
+  "social": {
+    "linkedin": "",
+    "instagram": ""
+  }
+}

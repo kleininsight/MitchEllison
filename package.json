@@ -1,0 +1,14 @@
+{
+  "name": "mitch-ellison-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mitch Ellison / Running Rabbit Realty website (Eleventy + Sveltia CMS)",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

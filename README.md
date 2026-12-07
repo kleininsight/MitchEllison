@@ -1,10 +1,14 @@
 # Running Rabbit Realty
 
-Responsive static landing page for runningrabbitrealty.com, based on the approved ivory-and-charcoal mockup. Plain HTML, CSS, and JavaScript; no build dependencies or tracking.
+Responsive static landing page for runningrabbitrealty.com, based on the approved ivory-and-charcoal mockup. Built with Eleventy (static HTML output) and edited through Sveltia CMS at `/admin/`. No tracking yet.
 
-## Preview
+## Local development
 
-Run `python -m http.server 8000` from this directory, then open http://localhost:8000. The page also works by opening index.html directly.
+```bash
+npm install
+npm start        # live-reload preview at http://localhost:8080
+npm run build    # writes the site to _site/
+```
 
 ## Content status
 
@@ -16,14 +20,23 @@ Run `python -m http.server 8000` from this directory, then open http://localhost
 
 ## Hosting
 
-Serve the repository root with any static host. GitHub Pages supports deploying from the main branch root using repository Settings > Pages. The CNAME file declares runningrabbitrealty.com; DNS and HTTPS must be configured at the hosting provider before the domain will work. No DNS or GitHub Pages settings are changed by this source update.
+Planned: Cloudflare Pages (production branch `main`, framework preset None, build command `npm run build`, output directory `_site`). No custom domain is configured yet; the domain and account ownership are open questions for Mitch and Joe.
+
+## Editing content
+
+- Site-wide settings (contact details, DRE and brokerage numbers, social links, search-engine visibility): `_data/site.json`, or **Site Settings** in `/admin/`.
+- County and area guides: Markdown files in `content/areas/`, published at `/region/<file-name>/`, or **Area Guides** in `/admin/`. New guides start as drafts.
 
 ## Files
 
-- index.html: content, navigation, contact placeholders, and metadata
+- index.njk: home page content
+- _includes/layouts/: shared page shell (metadata, share previews) and area-guide layout
+- _includes/partials/: header, footer, contact details
+- _data/site.json: site-wide settings
+- admin/: Sveltia CMS editor and its configuration
 - styles.css: responsive layout, focus styles, and reduced-motion support
 - site.js: accessible mobile menu and footer year
 - assets/logo.jpg: supplied logo
 - assets/foothills-home.jpg: illustrative hero and section imagery
 
-No forms, analytics, remote fonts, libraries, or third-party image requests are used.
+The public pages use no forms, analytics, remote fonts, libraries, or third-party image requests. Only the `/admin/` editor loads Sveltia CMS from a CDN.

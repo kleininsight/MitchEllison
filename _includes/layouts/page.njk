@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+{# Interior page: title band + content. Front matter: eyebrow, heading, intro. #}
+<header class="page-hero">
+  <div class="container">
+    {%- if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1>{{ heading or title }}</h1>
+    {%- if intro %}<p class="page-intro">{{ intro }}</p>{% endif %}
+  </div>
+</header>
+{{ content | safe }}
+{% include "partials/cta-band.njk" %}

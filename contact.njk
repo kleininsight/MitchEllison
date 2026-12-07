@@ -1,0 +1,25 @@
+---
+layout: layouts/page.njk
+permalink: /contact/
+title: Contact
+description: Contact Mitch Ellison about buying, selling or investing in Sacramento, Placer and El Dorado counties.
+eyebrow: Contact
+heading: Let’s talk about what comes next.
+intro: Buying, selling, or weighing your options? Start with a conversation.
+---
+<section class="contact-page section-space container">
+  <div class="contact-panel reveal">
+    <h2>Reach Mitch directly</h2>
+    {% include "partials/contact-details.njk" %}
+    <p class="contact-areas">Serving {{ site.regions | join(", ") }} counties, with connections to the Bay Area.</p>
+  </div>
+  <div class="prose reveal">
+    <h2>What to expect</h2>
+    <ol class="steps">
+      <li><span>01</span><div><h3>A conversation about your goals</h3><p>Your priorities, your timeline, your bigger picture.</p></div></li>
+      <li><span>02</span><div><h3>An honest assessment</h3><p>The options available, and the tradeoffs of each.</p></div></li>
+      <li><span>03</span><div><h3>A clear plan</h3><p>Defined next steps and consistent communication.</p></div></li>
+    </ol>
+    {% pending "Inquiry form" %}An online inquiry form will be added once Mitch confirms where inquiries should be delivered (email or CRM).{% endpending %}
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+layout: layouts/page.njk
+permalink: /region/
+title: Our Region
+description: Sacramento, Placer and El Dorado counties, from city neighborhoods to foothill communities, with connections to the Bay Area.
+eyebrow: Our Region
+heading: From the Bay Area to the Sierras.
+intro: City neighborhoods, foothill communities, and everything between. Your next move deserves a perspective that looks beyond the property line.
+---
+<section class="section-space container" aria-label="Counties">
+  <div class="county-grid">
+    {%- for area in collections.areas %}
+    <a class="county-card reveal" href="{{ area.url }}">
+      <div class="card-image {{ area.data.image or 'card-image-buy' }}" aria-hidden="true"></div>
+      <div class="card-body">
+        <p class="card-number">{{ area.data.county }}</p>
+        <h2>{{ area.data.title }}</h2>
+        <p>{{ area.data.summary }}</p>
+        <span class="text-link">Explore {{ area.data.title }}</span>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+  <div class="region-note reveal">
+    <h2>Bay Area connections</h2>
+    <p>Many moves into the region begin in the Bay Area. Mitch helps buyers compare what their next chapter could look like across the Sacramento Valley and the Sierra foothills.</p>
+    {% pending "Region" %}Bay Area relocation details and additional community guides to follow after launch.{% endpending %}
+  </div>
+</section>

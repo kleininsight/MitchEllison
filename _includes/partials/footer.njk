@@ -1,0 +1,21 @@
+<footer class="site-footer container">
+  <div class="footer-top">
+    <a class="brand footer-brand" href="/" aria-label="{{ site.name }} home"><img src="/assets/logo.jpg" width="900" height="914" alt="" class="brand-logo"><span class="brand-name">Running Rabbit<span>Realty</span></span></a>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/services/">Services</a><a href="/about/">About Mitch</a><a href="/region/">Our Region</a><a href="/contact/">Contact</a>
+    </nav>
+    <div class="footer-social">
+      {%- if site.social.linkedin %}<a class="text-link" href="{{ site.social.linkedin }}" rel="noopener">LinkedIn</a>{% endif %}
+      {%- if site.social.instagram %}<a class="text-link" href="{{ site.social.instagram }}" rel="noopener">Instagram</a>{% endif %}
+      {%- if not (site.social.linkedin or site.social.instagram) %}{% pending "Social" %}LinkedIn and Instagram links to be added.{% endpending %}{% endif %}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year">2026</span> {{ site.name }} · {{ site.regions | join(" · ") }}</p>
+    <p>{{ site.agent }}{% if site.license.agentDre %} · DRE #{{ site.license.agentDre }}{% endif %}{% if site.license.brokerage %} · {{ site.license.brokerage }}{% if site.license.brokerageDre %}, DRE #{{ site.license.brokerageDre }}{% endif %}{% endif %}</p>
+    {%- if not (site.license.agentDre and site.license.brokerage) %}
+    {% pending "Disclosures" %}DRE license number, responsible brokerage and required disclosures to be confirmed before public launch.{% endpending %}
+    {%- endif %}
+    <p class="footer-note">Property imagery is illustrative and does not represent an available listing.</p>
+  </div>
+</footer>

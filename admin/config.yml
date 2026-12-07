@@ -1,0 +1,65 @@
+# Sveltia CMS configuration. Editors sign in with GitHub at /admin/.
+# NOTE: repo owner is provisional until repository ownership is decided (handover item D3).
+backend:
+  name: github
+  repo: kleininsight/MitchEllison
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "site"
+        label: "Contact, Licensing & Social"
+        file: "_data/site.json"
+        fields:
+          - { label: "Business Name", name: "name", widget: "string" }
+          - { label: "Agent Name", name: "agent", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Default Description", name: "description", widget: "text", hint: "Used for search results and link previews" }
+          - { label: "Site URL", name: "url", widget: "string" }
+          - { label: "Hide from search engines", name: "noindex", widget: "boolean", hint: "Turn off at public launch" }
+          - { label: "Show pending-content notes", name: "showPendingNotes", widget: "boolean", hint: "Flags unconfirmed content. Turn off at public launch" }
+          - { label: "Default Share Image", name: "shareImage", widget: "string" }
+          - { label: "Regions", name: "regions", widget: "list" }
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Phone", name: "phone", widget: "string", required: false }
+              - { label: "Email", name: "email", widget: "string", required: false }
+          - label: "Licensing"
+            name: "license"
+            widget: "object"
+            fields:
+              - { label: "Agent DRE #", name: "agentDre", widget: "string", required: false }
+              - { label: "Brokerage", name: "brokerage", widget: "string", required: false }
+              - { label: "Brokerage DRE #", name: "brokerageDre", widget: "string", required: false }
+          - label: "Social Profiles"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+
+  - name: "areas"
+    label: "Area Guides"
+    label_singular: "Area Guide"
+    folder: "content/areas"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["order", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string", hint: "e.g. Placer County" }
+      - { label: "County", name: "county", widget: "string", required: false }
+      - { label: "Summary", name: "summary", widget: "text", hint: "One or two sentences shown at the top and on cards" }
+      - { label: "Page Description", name: "description", widget: "text", required: false, hint: "Search result and link preview text" }
+      - { label: "Communities", name: "communities", widget: "list", required: false }
+      - { label: "Card Image Crop", name: "image", widget: "select", options: ["card-image-buy", "card-image-sell", "card-image-invest", "card-image-partners"], default: "card-image-buy", hint: "Temporary crop of the demo image" }
+      - { label: "Share Image", name: "shareImage", widget: "image", required: false }
+      - { label: "Sort Order", name: "order", widget: "number", default: 10, value_type: "int" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: true, hint: "Drafts are not published" }
+      - { label: "Body", name: "body", widget: "markdown" }

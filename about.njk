@@ -1,0 +1,61 @@
+---
+layout: layouts/page.njk
+permalink: /about/
+title: About Mitch Ellison
+description: Meet Mitch Ellison, a Northern California real estate agent serving Sacramento, Placer and El Dorado counties.
+eyebrow: About Mitch
+heading: Mitch Ellison
+intro: Northern California real estate, built on trusted relationships, accountability and transparent execution.
+values:
+  - title: Radical Accountability
+    text: Clear commitments, owned from start to finish.
+  - title: High-Trust Relationships
+    text: Honest advice, even when it is not what you hoped to hear.
+  - title: Force-Multiplier Mentality
+    text: Bringing the right people and expertise to every transaction.
+  - title: Transparent Execution
+    text: You always know where things stand and what comes next.
+  - title: Bias for Action
+    text: Moving decisively when the moment is right.
+---
+<section class="about-intro section-space container" aria-labelledby="intro-heading">
+  <div class="intro-portrait intro-portrait-lg reveal" aria-hidden="true"><span>Portrait</span></div>
+  <div class="prose reveal">
+    <h2 id="intro-heading">A professional introduction</h2>
+    <p>Mitch helps buyers, sellers and investors make confident decisions across Sacramento, Placer and El Dorado counties, with connections reaching to the Bay Area.</p>
+    {% pending "Bio" %}Full introduction, professional portrait and personal story to be supplied and approved by Mitch.{% endpending %}
+  </div>
+</section>
+
+<section class="values-section" aria-labelledby="values-title">
+  <div class="container">
+    <p class="eyebrow">How Mitch works</p>
+    <h2 id="values-title" class="reveal">Five working principles.</h2>
+    <ol class="values-grid">
+      {%- for v in values %}
+      <li class="reveal"><span>0{{ loop.index }}</span><h3>{{ v.title }}</h3><p>{{ v.text }}</p></li>
+      {%- endfor %}
+    </ol>
+    {% pending "Values" %}Principles come from Mitch's strategy work; wording awaiting Mitch's approval for public use.{% endpending %}
+  </div>
+</section>
+
+<section class="section-space container two-col" aria-labelledby="background-title">
+  <div class="reveal">
+    <p class="eyebrow">Experience</p>
+    <h2 id="background-title">Professional background</h2>
+  </div>
+  <div class="prose reveal">
+    {% pending "Background" %}Years in real estate, prior career, education, designations and licensing details to be supplied by Mitch.{% endpending %}
+  </div>
+</section>
+
+<section class="section-space container two-col border-top" aria-labelledby="portfolio-title">
+  <div class="reveal">
+    <p class="eyebrow">Track record</p>
+    <h2 id="portfolio-title">Portfolio and accomplishments</h2>
+  </div>
+  <div class="prose reveal">
+    {% pending "Portfolio" %}Selected transactions, sales volume, awards and client testimonials (with permission) to be supplied by Mitch.{% endpending %}
+  </div>
+</section>

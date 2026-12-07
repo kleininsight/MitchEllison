@@ -1,0 +1,7 @@
+<div class="contact-details" aria-label="Contact information">
+  <div><span>Email</span><strong>{% if site.contact.email %}<a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% else %}To be confirmed{% endif %}</strong></div>
+  <div><span>Phone</span><strong>{% if site.contact.phone %}<a href="tel:{{ site.contact.phone | telHref }}">{{ site.contact.phone }}</a>{% else %}To be confirmed{% endif %}</strong></div>
+</div>
+{%- if not (site.contact.email and site.contact.phone) %}
+{% pending "Contact" %}Public phone number and email address to be supplied by Mitch.{% endpending %}
+{%- endif %}
