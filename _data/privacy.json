@@ -1,0 +1,76 @@
+{
+  "title": "Privacy Policy",
+  "description": "How Mitch Ellison collects, uses and protects information from visitors to this website.",
+  "eyebrow": "Privacy",
+  "heading": "Privacy Policy",
+  "intro": "How information from this website is collected, used and protected.",
+  "effectiveDate": "",
+  "pending": "Draft for review by Mitch and his responsible broker before launch. The brokerage may require its own policy or wording. This draft is not legal advice; have it reviewed by a qualified professional if in doubt.",
+  "sections": [
+    {
+      "key": "who",
+      "heading": "Who we are",
+      "body": "This website is operated by Mitch Ellison, a real estate agent serving Sacramento, Placer and El Dorado counties in California (\"we\", \"us\" or \"our\"). This policy explains what information we collect through the website, how we use it, and the choices you have."
+    },
+    {
+      "key": "collect",
+      "heading": "Information we collect",
+      "body": "**Information you give us.** When you send an inquiry, email or call, we receive the details you choose to share, such as your name, email address, phone number, and what you would like to discuss.\n\n**Information collected automatically.** Like most websites, our hosting provider records basic technical information when pages are requested, such as IP address, browser type and the page visited. This is used to deliver the site securely and to prevent abuse.\n\nPlease do not send sensitive information, such as financial account numbers or Social Security numbers, through the website."
+    },
+    {
+      "key": "analytics",
+      "heading": "Cookies and analytics",
+      "body": ""
+    },
+    {
+      "key": "use",
+      "heading": "How we use information",
+      "body": "We use the information we receive to:\n\n- respond to your inquiry and provide the real estate services you ask for;\n- keep records of our communications and transactions, as real estate law requires;\n- operate, secure and improve the website;\n- comply with legal and licensing obligations."
+    },
+    {
+      "key": "share",
+      "heading": "How we share information",
+      "body": "We do not sell your personal information, and we do not share it for cross-context behavioral advertising.\n\nWe share information only:\n\n- with service providers that help us run the website and respond to you (for example website hosting, form delivery and email), who may use it only to provide those services;\n- with the real estate brokerage we work under, as part of providing real estate services and keeping required records;\n- with others involved in your transaction, such as a lender, escrow or title company, when you ask us to or your transaction requires it;\n- when required by law, or to protect the rights and safety of you, us or others."
+    },
+    {
+      "key": "signals",
+      "heading": "Do Not Track and Global Privacy Control",
+      "body": "We do not track visitors across other websites. If your browser sends a Global Privacy Control signal, we treat it as a request to opt out of any optional cookies or analytics, and we do not load them. Because we do not track you across sites, we do not respond differently to Do Not Track signals."
+    },
+    {
+      "key": "retention",
+      "heading": "How long we keep information",
+      "body": "We keep inquiry and transaction information for as long as needed to respond to you and provide our services, and for as long as real estate record-keeping laws require. We then delete it or keep it in a form that no longer identifies you."
+    },
+    {
+      "key": "rights",
+      "heading": "Your choices and California privacy rights",
+      "body": "You may ask us to tell you what personal information we hold about you, to correct it, or to delete it, subject to the records we are required by law to keep. We will not treat you differently for making a request. To make a request, contact us using the details below. We may need to confirm your identity before acting on it.\n\nCalifornia residents may also ask whether we have disclosed personal information to third parties for their own direct marketing purposes. We have not."
+    },
+    {
+      "key": "children",
+      "heading": "Children",
+      "body": "This website is not intended for children under 16, and we do not knowingly collect personal information from them."
+    },
+    {
+      "key": "security",
+      "heading": "Security",
+      "body": "The website is served over an encrypted (HTTPS) connection, and we take reasonable steps to protect the information we receive. No method of transmission or storage is completely secure, so we cannot guarantee absolute security."
+    },
+    {
+      "key": "links",
+      "heading": "Other websites",
+      "body": "This website links to other sites, such as social media profiles. Their own privacy policies apply when you visit them."
+    },
+    {
+      "key": "changes",
+      "heading": "Changes to this policy",
+      "body": "We may update this policy from time to time. The effective date at the top of this page shows when it last changed."
+    },
+    {
+      "key": "contact",
+      "heading": "Contact us",
+      "body": "Questions or requests about this policy or your information can be sent to:"
+    }
+  ]
+}

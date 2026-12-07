@@ -1,0 +1,15 @@
+{#- Cookie consent banner. Only rendered when Google Analytics is active (see partials/analytics.njk). -#}
+{%- if site.analytics and site.analytics.provider == "google" and site.analytics.id and not site.noindex %}
+<div class="consent" data-consent role="region" aria-labelledby="consent-title" hidden>
+  <div class="consent-inner">
+    <div>
+      <p id="consent-title" class="consent-title">Cookies on this site</p>
+      <p>With your permission, we use Google Analytics cookies to understand how the site is used. No advertising cookies. See our <a href="/privacy/#analytics">Privacy Policy</a>.</p>
+    </div>
+    <div class="consent-actions">
+      <button type="button" class="button button-dark" data-consent-choice="granted">Accept</button>
+      <button type="button" class="button button-dark" data-consent-choice="denied">Decline</button>
+    </div>
+  </div>
+</div>
+{%- endif %}

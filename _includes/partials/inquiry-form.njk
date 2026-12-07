@@ -55,7 +55,7 @@
         </div>
         <input type="hidden" name="_subject" value="Website inquiry for {{ site.agent }}">
         <input type="hidden" name="page" value="{{ page.url | absoluteUrl(site.url) }}">
-        <p class="privacy-note">{{ f.privacyNote }}</p>
+        <p class="privacy-note">{{ f.privacyNote }} <a href="/privacy/">Privacy Policy</a></p>
         <button class="button button-dark" type="submit">{{ f.submitLabel }}</button>
         <p class="form-status" role="status" aria-live="polite" hidden data-success="{{ f.successMessage }}" data-error="{{ f.errorMessage }}"></p>
       </fieldset>

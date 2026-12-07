@@ -22,6 +22,10 @@
     {%- if not (site.license.agentDre and site.license.brokerage) %}
     {% pending "Disclosures" %}DRE license number, responsible brokerage, Equal Housing Opportunity statement and any brokerage-required disclosure wording to be confirmed before public launch.{% endpending %}
     {%- endif %}
+    <p class="footer-legal">
+      <a href="/privacy/">Privacy Policy</a>
+      {%- if site.analytics and site.analytics.provider == "google" and site.analytics.id and not site.noindex %}<button type="button" class="link-button" data-consent-open>Cookie settings</button>{% endif %}
+    </p>
     <p class="footer-note">Property imagery is illustrative and does not represent an available listing.</p>
   </div>
 </footer>

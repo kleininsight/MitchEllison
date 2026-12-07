@@ -87,3 +87,77 @@ if (form) {
     }
   });
 }
+
+// Cookie consent (only present when Google Analytics is configured).
+// Analytics never load before "Accept", and never when the browser sends Global Privacy Control.
+const gaMeta = document.querySelector('meta[name="ga-measurement-id"]');
+const banner = document.querySelector('[data-consent]');
+if (gaMeta && banner) {
+  const gaId = gaMeta.content;
+  const KEY = 'analytics-consent';
+  const gpc = navigator.globalPrivacyControl === true;
+  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const write = value => { try { localStorage.setItem(KEY, value); } catch { /* storage blocked: ask again next visit */ } };
+
+  const loadAnalytics = () => {
+    if (window.gtag) return;
+    window[`ga-disable-${gaId}`] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(script);
+  };
+
+  const stopAnalytics = () => {
+    window[`ga-disable-${gaId}`] = true;
+    // Remove Google Analytics cookies set on this site
+    const host = location.hostname;
+    const domains = ['', host, `.${host}`, `.${host.split('.').slice(-2).join('.')}`];
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(name => /^_ga/.test(name)).forEach(name => {
+      domains.forEach(domain => {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      });
+    });
+  };
+
+  const showBanner = () => {
+    banner.hidden = false;
+    banner.querySelector('[data-consent-choice="granted"]').focus({ preventScroll: true });
+  };
+
+  const choice = read();
+  if (gpc) {
+    stopAnalytics();
+  } else if (choice === 'granted') {
+    loadAnalytics();
+  } else if (choice !== 'denied') {
+    banner.hidden = false;
+  }
+
+  banner.addEventListener('click', event => {
+    const button = event.target.closest('[data-consent-choice]');
+    if (!button) return;
+    const value = button.dataset.consentChoice;
+    write(value);
+    banner.hidden = true;
+    if (value === 'granted' && !gpc) loadAnalytics();
+    else stopAnalytics();
+  });
+
+  document.querySelectorAll('[data-consent-open]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (gpc) {
+        alert('Your browser is sending a Global Privacy Control signal, so analytics stay off on this site.');
+        return;
+      }
+      showBanner();
+    });
+  });
+} else {
+  // No consent needed (no cookie-setting analytics): hide any stray "Cookie settings" controls
+  document.querySelectorAll('[data-consent-open]').forEach(el => { el.hidden = true; });
+}

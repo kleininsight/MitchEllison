@@ -1,0 +1,63 @@
+---
+layout: layouts/page.njk
+permalink: /privacy/
+eleventyComputed:
+  title: "{{ privacy.title }}"
+  description: "{{ privacy.description }}"
+  eyebrow: "{{ privacy.eyebrow }}"
+  heading: "{{ privacy.heading }}"
+  intro: "{{ privacy.intro }}"
+hideCta: true
+---
+{#-
+  Copy: _data/privacy.json (CMS: Pages > Privacy Policy).
+  Some sections add text generated from Site Settings so the policy stays accurate:
+    who       -> licence and brokerage line (once set)
+    analytics -> what the chosen analytics provider does (none / cloudflare / google)
+    contact   -> contact details
+-#}
+{%- set provider = site.analytics.provider if (site.analytics and site.analytics.id) else "none" %}
+<section class="policy section-space container">
+  <div class="policy-meta">
+    <p><strong>Effective date:</strong> {{ privacy.effectiveDate or "To be set at launch" }}</p>
+    {%- if privacy.pending %}
+    {% pending "Privacy policy" %}{{ privacy.pending }}{% endpending %}
+    {%- endif %}
+  </div>
+  <div class="prose policy-body">
+    {%- for s in privacy.sections %}
+    <h2 id="{{ s.key or ('section-' ~ loop.index) }}">{{ s.heading }}</h2>
+    {{ s.body | md | safe }}
+
+    {%- if s.key == "who" and site.license.brokerage %}
+    <p>{{ site.agent }} is licensed by the California Department of Real Estate{% if site.license.agentDre %} (DRE #{{ site.license.agentDre }}){% endif %} and works under {{ site.license.brokerage }}{% if site.license.brokerageDre %} (DRE #{{ site.license.brokerageDre }}){% endif %}.</p>
+    {%- endif %}
+
+    {%- if s.key == "analytics" %}
+      {%- if provider == "google" %}
+    <p>With your consent, we use Google Analytics to understand how visitors use the site, such as which pages are viewed and how visitors arrived. Google Analytics sets cookies in your browser and sends usage information to Google. It does not load unless you choose <strong>Accept</strong> in the cookie banner, and it does not load if your browser sends a Global Privacy Control signal.</p>
+    <p>You can change your choice at any time using <button type="button" class="link-button" data-consent-open>Cookie settings</button>, also found at the bottom of every page. You can also block or delete cookies in your browser settings. Google describes how it uses this information at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">policies.google.com</a>.</p>
+      {%- elif provider == "cloudflare" %}
+    <p>This website does not use advertising or tracking cookies. We use Cloudflare Web Analytics to count page visits. It does not use cookies, does not store information in your browser, and does not track you across other websites.</p>
+      {%- else %}
+    <p>This website does not use cookies, advertising trackers or analytics.</p>
+      {%- endif %}
+      {%- if contact.form.enabled and contact.form.action %}
+    <p>When you send the inquiry form, your message is delivered through a form-processing service that forwards it to us. That service handles your details only to deliver the message.</p>
+      {%- endif %}
+    {%- endif %}
+
+    {%- if s.key == "contact" %}
+    <p class="policy-contact">
+      {{ site.agent }}<br>
+      {%- if site.contact.email %}Email: <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br>{% endif %}
+      {%- if site.contact.phone %}Phone: <a href="tel:{{ site.contact.phone | telHref }}">{{ site.contact.phone }}</a><br>{% endif %}
+      <a href="/contact/">Contact page</a>
+    </p>
+    {%- if not (site.contact.email or site.contact.phone) %}
+    {% pending "Contact" %}A public email address for privacy requests is needed before launch.{% endpending %}
+    {%- endif %}
+    {%- endif %}
+    {%- endfor %}
+  </div>
+</section>

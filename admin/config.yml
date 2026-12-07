@@ -253,6 +253,27 @@ collections:
               - { label: "Privacy note", name: "privacyNote", widget: "text" }
               - { label: "Pending note", name: "pending", widget: "text", required: false }
 
+      - name: "privacy"
+        label: "Privacy Policy"
+        file: "_data/privacy.json"
+        fields:
+          - { label: "Page title (browser tab)", name: "title", widget: "string" }
+          - { label: "Page description (search results)", name: "description", widget: "text" }
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - { label: "Effective date", name: "effectiveDate", widget: "string", required: false, hint: "e.g. January 15, 2027. Update whenever the policy changes" }
+          - { label: "Pending note", name: "pending", widget: "text", required: false }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            summary: "{{fields.heading}}"
+            hint: "Some sections add text automatically from Site Settings: Who we are (licence), Cookies and analytics (analytics provider), Contact us (contact details)"
+            fields:
+              - { label: "Key", name: "key", widget: "hidden", required: false }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "markdown", required: false }
+
       - name: "cta"
         label: "Call to Action band"
         file: "_data/cta.json"
