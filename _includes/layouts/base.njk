@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = title ~ " | " ~ site.name if title else site.name ~ " | " ~ site.tagline %}
-  {%- set pageDescription = description or site.description %}
+  {%- set pageTitle = (title | oneLine) ~ " | " ~ site.name if title else site.name ~ " | " ~ site.tagline %}
+  {%- set pageDescription = (description or site.description) | oneLine %}
   {%- set pageUrl = page.url | absoluteUrl(site.url) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
-  {%- if site.noindex %}
+  {%- if site.noindex or noindex %}
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
   <meta name="theme-color" content="#f6f3ec">
@@ -26,6 +26,7 @@
   {%- endif %}
   <link rel="stylesheet" href="/styles.css">
   <script src="/site.js" defer></script>
+  {%- include "partials/analytics.njk" %}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

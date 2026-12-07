@@ -13,8 +13,14 @@
   <div class="footer-bottom">
     <p>© <span id="year">2026</span> {{ site.name }} · {{ site.regions | join(" · ") }}</p>
     <p>{{ site.agent }}{% if site.license.agentDre %} · DRE #{{ site.license.agentDre }}{% endif %}{% if site.license.brokerage %} · {{ site.license.brokerage }}{% if site.license.brokerageDre %}, DRE #{{ site.license.brokerageDre }}{% endif %}{% endif %}</p>
+    {%- if site.license.disclosure %}
+    <p class="footer-disclosure">{{ site.license.disclosure | br | safe }}</p>
+    {%- endif %}
+    {%- if site.license.equalHousing %}
+    <p class="footer-eho">Equal Housing Opportunity</p>
+    {%- endif %}
     {%- if not (site.license.agentDre and site.license.brokerage) %}
-    {% pending "Disclosures" %}DRE license number, responsible brokerage and required disclosures to be confirmed before public launch.{% endpending %}
+    {% pending "Disclosures" %}DRE license number, responsible brokerage, Equal Housing Opportunity statement and any brokerage-required disclosure wording to be confirmed before public launch.{% endpending %}
     {%- endif %}
     <p class="footer-note">Property imagery is illustrative and does not represent an available listing.</p>
   </div>

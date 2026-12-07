@@ -1,0 +1,38 @@
+{
+  "title": "About Mitch Ellison",
+  "description": "Meet Mitch Ellison, a Northern California real estate agent serving Sacramento, Placer and El Dorado counties.",
+  "eyebrow": "About Mitch",
+  "heading": "Mitch Ellison",
+  "intro": "Northern California real estate, built on trusted relationships, accountability and transparent execution.",
+  "bio": {
+    "heading": "A professional introduction",
+    "body": "Mitch helps buyers, sellers and investors make confident decisions across Sacramento, Placer and El Dorado counties, with connections reaching to the Bay Area.",
+    "pending": "Full introduction, professional portrait and personal story to be supplied and approved by Mitch."
+  },
+  "values": {
+    "eyebrow": "How Mitch works",
+    "heading": "Five working principles.",
+    "items": [
+      { "title": "Radical Accountability", "text": "Clear commitments, owned from start to finish." },
+      { "title": "High-Trust Relationships", "text": "Honest advice, even when it is not what you hoped to hear." },
+      { "title": "Force-Multiplier Mentality", "text": "Bringing the right people and expertise to every transaction." },
+      { "title": "Transparent Execution", "text": "You always know where things stand and what comes next." },
+      { "title": "Bias for Action", "text": "Moving decisively when the moment is right." }
+    ],
+    "pending": "Principles come from Mitch's strategy work; wording awaiting Mitch's approval for public use."
+  },
+  "background": {
+    "eyebrow": "Experience",
+    "heading": "Professional background",
+    "body": "",
+    "pending": "Years in real estate, prior career, education, designations and licensing details to be supplied by Mitch."
+  },
+  "portfolio": {
+    "eyebrow": "Track record",
+    "heading": "Portfolio and accomplishments",
+    "body": "",
+    "highlights": [],
+    "testimonials": [],
+    "pending": "Selected transactions, sales volume, awards and client testimonials (with permission) to be supplied by Mitch."
+  }
+}

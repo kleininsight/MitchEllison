@@ -1,12 +1,14 @@
 ---
 layout: layouts/page.njk
 permalink: /region/
-title: Our Region
-description: Sacramento, Placer and El Dorado counties, from city neighborhoods to foothill communities, with connections to the Bay Area.
-eyebrow: Our Region
-heading: From the Bay Area to the Sierras.
-intro: City neighborhoods, foothill communities, and everything between. Your next move deserves a perspective that looks beyond the property line.
+eleventyComputed:
+  title: "{{ region.title }}"
+  description: "{{ region.description }}"
+  eyebrow: "{{ region.eyebrow }}"
+  heading: "{{ region.heading }}"
+  intro: "{{ region.intro }}"
 ---
+{#- Copy: _data/region.json (CMS: Pages > Our Region). County pages: content/areas/ (CMS: Area Guides) -#}
 <section class="section-space container" aria-label="Counties">
   <div class="county-grid">
     {%- for area in collections.areas %}
@@ -22,8 +24,10 @@ intro: City neighborhoods, foothill communities, and everything between. Your ne
     {%- endfor %}
   </div>
   <div class="region-note reveal">
-    <h2>Bay Area connections</h2>
-    <p>Many moves into the region begin in the Bay Area. Mitch helps buyers compare what their next chapter could look like across the Sacramento Valley and the Sierra foothills.</p>
-    {% pending "Region" %}Bay Area relocation details and additional community guides to follow after launch.{% endpending %}
+    <h2>{{ region.bayArea.heading }}</h2>
+    {{ region.bayArea.body | md | safe }}
+    {%- if region.bayArea.pending %}
+    {% pending "Region" %}{{ region.bayArea.pending }}{% endpending %}
+    {%- endif %}
   </div>
 </section>

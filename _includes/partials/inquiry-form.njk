@@ -1,0 +1,65 @@
+{#-
+  Inquiry form. Settings: _data/contact.json -> form.
+  Live only when form.enabled is true AND form.action is set (a form endpoint URL,
+  e.g. Formspree "https://formspree.io/f/xxxx" or a Cloudflare Pages Function "/api/inquiry").
+  In preview (showPendingNotes on) a switched-off form is shown disabled with a pending note;
+  on the public site a switched-off form is not shown at all.
+-#}
+{%- set f = contact.form %}
+{%- set live = f.enabled and f.action %}
+{%- if live or site.showPendingNotes %}
+<section class="inquiry section-space container border-top" id="inquiry" aria-labelledby="inquiry-title">
+  <div class="two-col">
+    <div class="reveal">
+      <p class="eyebrow">Inquiry</p>
+      <h2 id="inquiry-title">{{ f.heading }}</h2>
+      <p class="inquiry-intro">{{ f.intro }}</p>
+      {%- if not live %}
+      {% pending "Inquiry form" %}{{ f.pending }}{% endpending %}
+      {%- endif %}
+    </div>
+    <form class="inquiry-form reveal" method="post" action="{{ f.action if live else '#' }}" data-inquiry-form{% if not live %} data-disabled aria-describedby="inquiry-off"{% endif %} novalidate>
+      {%- if not live %}<p id="inquiry-off" class="visually-hidden">This form is not yet accepting messages.</p>{% endif %}
+      <fieldset{% if not live %} disabled{% endif %}>
+        <legend class="visually-hidden">{{ f.heading }}</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="inq-name">Name</label>
+            <input id="inq-name" name="name" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="inq-email">Email</label>
+            <input id="inq-email" name="email" type="email" autocomplete="email" required maxlength="160">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="inq-phone">Phone <span class="optional">(optional)</span></label>
+            <input id="inq-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="inq-interest">I’m interested in</label>
+            <select id="inq-interest" name="interest">
+              {%- for option in f.interests %}<option>{{ option }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="inq-message">Message</label>
+          <textarea id="inq-message" name="message" rows="6" required maxlength="4000"></textarea>
+        </div>
+        {#- Spam trap: hidden from people, bots fill it in. "_gotcha" is ignored by Formspree. -#}
+        <div class="hp" aria-hidden="true">
+          <label for="inq-company">Leave this field empty</label>
+          <input id="inq-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="_subject" value="Website inquiry for {{ site.agent }}">
+        <input type="hidden" name="page" value="{{ page.url | absoluteUrl(site.url) }}">
+        <p class="privacy-note">{{ f.privacyNote }}</p>
+        <button class="button button-dark" type="submit">{{ f.submitLabel }}</button>
+        <p class="form-status" role="status" aria-live="polite" hidden data-success="{{ f.successMessage }}" data-error="{{ f.errorMessage }}"></p>
+      </fieldset>
+    </form>
+  </div>
+</section>
+{%- endif %}

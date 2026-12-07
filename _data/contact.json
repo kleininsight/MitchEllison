@@ -1,0 +1,27 @@
+{
+  "title": "Contact",
+  "description": "Contact Mitch Ellison about buying, selling or investing in Sacramento, Placer and El Dorado counties.",
+  "eyebrow": "Contact",
+  "heading": "Let’s talk about what comes next.",
+  "intro": "Buying, selling, or weighing your options? Start with a conversation.",
+  "panelHeading": "Reach Mitch directly",
+  "areasText": "Serving Sacramento, Placer and El Dorado counties, with connections to the Bay Area.",
+  "stepsHeading": "What to expect",
+  "steps": [
+    { "title": "A conversation about your goals", "text": "Your priorities, your timeline, your bigger picture." },
+    { "title": "An honest assessment", "text": "The options available, and the tradeoffs of each." },
+    { "title": "A clear plan", "text": "Defined next steps and consistent communication." }
+  ],
+  "form": {
+    "enabled": false,
+    "action": "",
+    "heading": "Send a message",
+    "intro": "Share a little about what you are planning and Mitch will be in touch.",
+    "interests": ["Buying", "Selling", "Investing", "Partnering", "Something else"],
+    "submitLabel": "Send Message",
+    "successMessage": "Thank you. Your message has been sent, and Mitch will be in touch soon.",
+    "errorMessage": "Sorry, your message could not be sent. Please try again, or use the contact details on this page.",
+    "privacyNote": "Your details are used only to respond to your inquiry.",
+    "pending": "The form is built but switched off. It goes live once Mitch confirms where inquiries should be delivered (email or CRM) and a test inquiry is received."
+  }
+}

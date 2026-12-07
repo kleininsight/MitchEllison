@@ -1,3 +1,7 @@
+import markdownIt from "markdown-it";
+
+const md = markdownIt({ html: false, linkify: true, typographer: true });
+
 export default function (eleventyConfig) {
   // Static files copied as-is
   eleventyConfig.addPassthroughCopy("styles.css");
@@ -20,7 +24,22 @@ export default function (eleventyConfig) {
     return digits.length === 10 ? `+1${digits}` : `+${digits}`;
   });
 
-  eleventyConfig.addFilter("absoluteUrl", (path, base) => new URL(path, base).href);
+  // Resolve against site.url, keeping any sub-path (e.g. https://user.github.io/Repo/ + /about/)
+  eleventyConfig.addFilter("absoluteUrl", (path, base) =>
+    new URL(String(path).replace(/^\/+/, ""), base.endsWith("/") ? base : `${base}/`).href
+  );
+
+  // CMS text helpers. Page copy lives in _data/*.json so editors can change it at /admin/.
+  const escapeHtml = (s) =>
+    String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // Plain text with line breaks kept: "Line one\nLine two" -> "Line one<br>Line two"
+  eleventyConfig.addFilter("br", (text) => escapeHtml(text).replace(/\r?\n/g, "<br>"));
+  // Same, but the break only shows on phones (wide screens keep one line)
+  eleventyConfig.addFilter("brMobile", (text) => escapeHtml(text).replace(/\r?\n/g, '<br class="mobile-break"> '));
+  // Line breaks removed, for <title> and meta tags
+  eleventyConfig.addFilter("oneLine", (text) => String(text ?? "").replace(/\s*\r?\n\s*/g, " ").trim());
+  // Markdown fields from the CMS (raw HTML is not allowed)
+  eleventyConfig.addFilter("md", (text) => (text ? md.render(String(text)) : ""));
 
   // Flagged placeholder for content awaiting confirmation (MVP scaffolding).
   // Usage: {% pending "Brokerage" %}Affiliation to be confirmed.{% endpending %}

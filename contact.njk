@@ -1,25 +1,27 @@
 ---
 layout: layouts/page.njk
 permalink: /contact/
-title: Contact
-description: Contact Mitch Ellison about buying, selling or investing in Sacramento, Placer and El Dorado counties.
-eyebrow: Contact
-heading: Let’s talk about what comes next.
-intro: Buying, selling, or weighing your options? Start with a conversation.
+eleventyComputed:
+  title: "{{ contact.title }}"
+  description: "{{ contact.description }}"
+  eyebrow: "{{ contact.eyebrow }}"
+  heading: "{{ contact.heading }}"
+  intro: "{{ contact.intro }}"
 ---
+{#- Copy and form settings: _data/contact.json (CMS: Pages > Contact) -#}
 <section class="contact-page section-space container">
   <div class="contact-panel reveal">
-    <h2>Reach Mitch directly</h2>
+    <h2>{{ contact.panelHeading }}</h2>
     {% include "partials/contact-details.njk" %}
-    <p class="contact-areas">Serving {{ site.regions | join(", ") }} counties, with connections to the Bay Area.</p>
+    <p class="contact-areas">{{ contact.areasText }}</p>
   </div>
   <div class="prose reveal">
-    <h2>What to expect</h2>
+    <h2>{{ contact.stepsHeading }}</h2>
     <ol class="steps">
-      <li><span>01</span><div><h3>A conversation about your goals</h3><p>Your priorities, your timeline, your bigger picture.</p></div></li>
-      <li><span>02</span><div><h3>An honest assessment</h3><p>The options available, and the tradeoffs of each.</p></div></li>
-      <li><span>03</span><div><h3>A clear plan</h3><p>Defined next steps and consistent communication.</p></div></li>
+      {%- for step in contact.steps %}
+      <li><span>0{{ loop.index }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></li>
+      {%- endfor %}
     </ol>
-    {% pending "Inquiry form" %}An online inquiry form will be added once Mitch confirms where inquiries should be delivered (email or CRM).{% endpending %}
   </div>
 </section>
+{% include "partials/inquiry-form.njk" %}

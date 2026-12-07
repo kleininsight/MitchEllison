@@ -16,7 +16,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
     <nav id="navigation" class="navigation" aria-label="Main navigation">
       {%- for item in navItems %}
-      <a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      <a href="{{ item.url }}"{% if page.url and page.url.startsWith(item.url) %} aria-current="page"{% endif %}>{{ item.label }}</a>
       {%- endfor %}
       <a class="button button-outline nav-cta" href="/contact/">Let’s Talk</a>
     </nav>

@@ -1,4 +1,0 @@
-{
-  "layout": "layouts/area.njk",
-  "permalink": "/region/{{ page.fileSlug }}/"
-}

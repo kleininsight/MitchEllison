@@ -38,12 +38,229 @@ collections:
               - { label: "Agent DRE #", name: "agentDre", widget: "string", required: false }
               - { label: "Brokerage", name: "brokerage", widget: "string", required: false }
               - { label: "Brokerage DRE #", name: "brokerageDre", widget: "string", required: false }
+              - { label: "Show Equal Housing Opportunity", name: "equalHousing", widget: "boolean", required: false, hint: "Confirm with the brokerage before turning on" }
+              - { label: "Additional Disclosure", name: "disclosure", widget: "text", required: false, hint: "Any wording the brokerage requires in the footer" }
           - label: "Social Profiles"
             name: "social"
             widget: "object"
             fields:
               - { label: "LinkedIn URL", name: "linkedin", widget: "string", required: false }
               - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+          - label: "Analytics"
+            name: "analytics"
+            widget: "object"
+            hint: "Only loads on the public site (when search engines are not hidden)"
+            fields:
+              - { label: "Provider", name: "provider", widget: "select", options: ["none", "cloudflare", "google"], default: "none", hint: "Google Analytics sets cookies and needs a cookie notice" }
+              - { label: "ID or token", name: "id", widget: "string", required: false, hint: "Cloudflare Web Analytics token, or GA4 ID (G-...)" }
+
+  # Page copy. Each page's text lives in a JSON file under _data/.
+  # Fields named "Pending note" show a flagged note in preview; clear them once the content is final.
+  - name: "pages"
+    label: "Pages"
+    editor: { preview: false }
+    files:
+      - name: "home"
+        label: "Homepage"
+        file: "_data/home.json"
+        fields:
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "text", hint: "Press Enter for a line break" }
+              - { label: "Description", name: "description", widget: "text", hint: "Press Enter for a line break" }
+              - label: "Buttons"
+                name: "buttons"
+                widget: "list"
+                max: 2
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Link", name: "url", widget: "string", hint: "e.g. /services/#buy" }
+              - { label: "Image caption", name: "caption", widget: "string", required: false }
+          - label: "Services section"
+            name: "services"
+            widget: "object"
+            hint: "The service cards themselves are edited under Pages > Services"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "text", hint: "A line break here only shows on phones" }
+          - label: "Approach section"
+            name: "approach"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "text", hint: "Press Enter for a line break" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Image description", name: "imageAlt", widget: "string", hint: "Read aloud by screen readers" }
+              - label: "Steps"
+                name: "steps"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "string" }
+          - label: "Region section"
+            name: "region"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "text", hint: "Press Enter for a line break" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Link label", name: "linkLabel", widget: "string" }
+          - label: "Meet your agent"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Link label", name: "linkLabel", widget: "string" }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+
+      - name: "services"
+        label: "Services"
+        file: "_data/services.json"
+        fields:
+          - { label: "Page title (browser tab)", name: "title", widget: "string" }
+          - { label: "Page description (search results)", name: "description", widget: "text" }
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Services"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.label}}: {{fields.title}}"
+            fields:
+              - { label: "ID (used in links, e.g. buy)", name: "id", widget: "string", pattern: ["^[a-z0-9-]+$", "Lowercase letters, numbers and dashes only"] }
+              - { label: "Label", name: "label", widget: "string", hint: "Short name, e.g. Buying" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Summary", name: "summary", widget: "text" }
+              - { label: "Points", name: "points", widget: "list" }
+              - { label: "Button text", name: "cta", widget: "string" }
+              - { label: "Image crop", name: "image", widget: "select", options: ["card-image-buy", "card-image-sell", "card-image-invest", "card-image-partners"] }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+
+      - name: "about"
+        label: "About Mitch"
+        file: "_data/about.json"
+        fields:
+          - { label: "Page title (browser tab)", name: "title", widget: "string" }
+          - { label: "Page description (search results)", name: "description", widget: "text" }
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Introduction"
+            name: "bio"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "markdown" }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+          - label: "Values"
+            name: "values"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - label: "Values"
+                name: "items"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "string" }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+          - label: "Professional background"
+            name: "background"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "markdown", required: false }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+          - label: "Portfolio and accomplishments"
+            name: "portfolio"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "markdown", required: false }
+              - label: "Highlights"
+                name: "highlights"
+                widget: "list"
+                required: false
+                hint: "Short figures, e.g. Homes sold / 40+"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Value", name: "value", widget: "string" }
+              - label: "Testimonials"
+                name: "testimonials"
+                widget: "list"
+                required: false
+                hint: "Only publish with the client's permission"
+                fields:
+                  - { label: "Quote", name: "quote", widget: "text" }
+                  - { label: "Name", name: "name", widget: "string", required: false }
+                  - { label: "Context", name: "context", widget: "string", required: false, hint: "e.g. Buyer, Placer County" }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+
+      - name: "region"
+        label: "Our Region"
+        file: "_data/region.json"
+        fields:
+          - { label: "Page title (browser tab)", name: "title", widget: "string" }
+          - { label: "Page description (search results)", name: "description", widget: "text" }
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - label: "Bay Area connections"
+            name: "bayArea"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Body", name: "body", widget: "markdown" }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+
+      - name: "contact"
+        label: "Contact"
+        file: "_data/contact.json"
+        fields:
+          - { label: "Page title (browser tab)", name: "title", widget: "string" }
+          - { label: "Page description (search results)", name: "description", widget: "text" }
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Intro", name: "intro", widget: "text" }
+          - { label: "Contact panel heading", name: "panelHeading", widget: "string" }
+          - { label: "Service area text", name: "areasText", widget: "string" }
+          - { label: "Steps heading", name: "stepsHeading", widget: "string" }
+          - label: "Steps"
+            name: "steps"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "text", widget: "string" }
+          - label: "Inquiry form"
+            name: "form"
+            widget: "object"
+            fields:
+              - { label: "Form is live", name: "enabled", widget: "boolean", hint: "Only turn on after a test inquiry has been received" }
+              - { label: "Form endpoint URL", name: "action", widget: "string", required: false, hint: "Where messages are sent, e.g. a Formspree form URL" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Intro", name: "intro", widget: "text" }
+              - { label: "Interest options", name: "interests", widget: "list" }
+              - { label: "Button text", name: "submitLabel", widget: "string" }
+              - { label: "Success message", name: "successMessage", widget: "text" }
+              - { label: "Error message", name: "errorMessage", widget: "text" }
+              - { label: "Privacy note", name: "privacyNote", widget: "text" }
+              - { label: "Pending note", name: "pending", widget: "text", required: false }
+
+      - name: "cta"
+        label: "Call to Action band"
+        file: "_data/cta.json"
+        fields:
+          - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+          - { label: "Heading", name: "heading", widget: "text", hint: "Press Enter for a line break" }
+          - { label: "Text", name: "text", widget: "text", hint: "Press Enter for a line break" }
+          - { label: "Button text", name: "buttonLabel", widget: "string" }
 
   - name: "areas"
     label: "Area Guides"

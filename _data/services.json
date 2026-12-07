@@ -1,58 +1,65 @@
-[
-  {
-    "id": "buy",
-    "label": "Buying",
-    "title": "Buy with clarity.",
-    "summary": "The right place starts with the right questions. Define what matters, understand the tradeoffs, and move forward with a clear plan.",
-    "points": [
-      "Clarify priorities, budget and timeline before the search begins",
-      "Compare neighborhoods and communities across the region",
-      "Evaluate each property honestly, including the tradeoffs",
-      "Negotiate and coordinate through to closing"
-    ],
-    "cta": "Talk About Buying",
-    "image": "card-image-buy"
-  },
-  {
-    "id": "sell",
-    "label": "Selling",
-    "title": "Sell with a plan.",
-    "summary": "Your property has a story. Build a thoughtful strategy around its positioning, presentation, and the outcome you want to achieve.",
-    "points": [
-      "Pricing grounded in current local market activity",
-      "Preparation and presentation that fit the property",
-      "Marketing aimed at the right buyers",
-      "Clear communication from listing to closing"
-    ],
-    "cta": "Discuss Your Property",
-    "image": "card-image-sell"
-  },
-  {
-    "id": "invest",
-    "label": "Investing",
-    "title": "Invest with perspective.",
-    "summary": "A promising property deserves a closer look. Start with your objectives, examine the numbers, and bring in specialist expertise where needed.",
-    "points": [
-      "Define investment objectives and acceptable risk",
-      "Review the numbers before making an offer",
-      "Connect with lenders, inspectors and specialists as needed"
-    ],
-    "pending": "Investment specialties (for example distressed, REO or short-sale properties, or commercial) to be confirmed.",
-    "cta": "Explore Your Options",
-    "image": "card-image-invest"
-  },
-  {
-    "id": "partners",
-    "label": "Partners",
-    "title": "Partner with purpose.",
-    "summary": "Good outcomes depend on good relationships. Mitch works alongside trusted professionals and welcomes conversations about working together.",
-    "points": [
-      "Lenders, inspectors, attorneys and other service professionals",
-      "Referral relationships with agents outside the region",
-      "Agents interested in working together"
-    ],
-    "pending": "Partner and agent-collaboration details to be confirmed.",
-    "cta": "Start a Conversation",
-    "image": "card-image-partners"
-  }
-]
+{
+  "title": "Services",
+  "description": "Real estate services for buyers, sellers, investors and partners across Sacramento, Placer and El Dorado counties.",
+  "eyebrow": "Services",
+  "heading": "A clear path for every kind of move.",
+  "intro": "Whether you are buying, selling, investing or looking to work together, each path starts with your goals and a plan to reach them.",
+  "items": [
+    {
+      "id": "buy",
+      "label": "Buying",
+      "title": "Buy with clarity.",
+      "summary": "The right place starts with the right questions. Define what matters, understand the tradeoffs, and move forward with a clear plan.",
+      "points": [
+        "Clarify priorities, budget and timeline before the search begins",
+        "Compare neighborhoods and communities across the region",
+        "Evaluate each property honestly, including the tradeoffs",
+        "Negotiate and coordinate through to closing"
+      ],
+      "cta": "Talk About Buying",
+      "image": "card-image-buy"
+    },
+    {
+      "id": "sell",
+      "label": "Selling",
+      "title": "Sell with a plan.",
+      "summary": "Your property has a story. Build a thoughtful strategy around its positioning, presentation, and the outcome you want to achieve.",
+      "points": [
+        "Pricing grounded in current local market activity",
+        "Preparation and presentation that fit the property",
+        "Marketing aimed at the right buyers",
+        "Clear communication from listing to closing"
+      ],
+      "cta": "Discuss Your Property",
+      "image": "card-image-sell"
+    },
+    {
+      "id": "invest",
+      "label": "Investing",
+      "title": "Invest with perspective.",
+      "summary": "A promising property deserves a closer look. Start with your objectives, examine the numbers, and bring in specialist expertise where needed.",
+      "points": [
+        "Define investment objectives and acceptable risk",
+        "Review the numbers before making an offer",
+        "Connect with lenders, inspectors and specialists as needed"
+      ],
+      "pending": "Investment specialties (for example distressed, REO or short-sale properties, or commercial) to be confirmed.",
+      "cta": "Explore Your Options",
+      "image": "card-image-invest"
+    },
+    {
+      "id": "partners",
+      "label": "Partners",
+      "title": "Partner with purpose.",
+      "summary": "Good outcomes depend on good relationships. Mitch works alongside trusted professionals and welcomes conversations about working together.",
+      "points": [
+        "Lenders, inspectors, attorneys and other service professionals",
+        "Referral relationships with agents outside the region",
+        "Agents interested in working together"
+      ],
+      "pending": "Partner and agent-collaboration details to be confirmed.",
+      "cta": "Start a Conversation",
+      "image": "card-image-partners"
+    }
+  ]
+}

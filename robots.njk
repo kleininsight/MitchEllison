@@ -1,0 +1,15 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+{%- if site.noindex -%}
+# Preview site: not for search engines yet. Set "Hide from search engines" off at launch.
+User-agent: *
+Disallow: /
+{%- else -%}
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: {{ "/sitemap.xml" | absoluteUrl(site.url) }}
+{%- endif %}

@@ -1,17 +1,19 @@
 ---
 layout: layouts/page.njk
 permalink: /services/
-title: Services
-description: Real estate services for buyers, sellers, investors and partners across Sacramento, Placer and El Dorado counties.
-eyebrow: Services
-heading: A clear path for every kind of move.
-intro: Whether you are buying, selling, investing or looking to work together, each path starts with your goals and a plan to reach them.
+eleventyComputed:
+  title: "{{ services.title }}"
+  description: "{{ services.description }}"
+  eyebrow: "{{ services.eyebrow }}"
+  heading: "{{ services.heading }}"
+  intro: "{{ services.intro }}"
 ---
+{#- Copy: _data/services.json (CMS: Pages > Services) -#}
 <div class="service-paths container">
   <nav class="path-index" aria-label="Service paths">
-    {%- for s in services %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
+    {%- for s in services.items %}<a href="#{{ s.id }}">{{ s.label }}</a>{% endfor %}
   </nav>
-  {%- for s in services %}
+  {%- for s in services.items %}
   <section id="{{ s.id }}" class="service-path reveal" aria-labelledby="{{ s.id }}-title">
     <div class="card-image {{ s.image }}" aria-hidden="true"></div>
     <div class="service-path-body">
@@ -24,7 +26,7 @@ intro: Whether you are buying, selling, investing or looking to work together, e
       {%- if s.pending %}
       {% pending "Services" %}{{ s.pending }}{% endpending %}
       {%- endif %}
-      <a class="text-link" href="/contact/">{{ s.cta }}</a>
+      <a class="text-link" href="/contact/?interest={{ s.label | urlencode }}">{{ s.cta }}</a>
     </div>
   </section>
   {%- endfor %}

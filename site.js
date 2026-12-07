@@ -41,3 +41,49 @@ if ('IntersectionObserver' in window) {
 } else {
   revealed.forEach(el => el.classList.add('is-visible'));
 }
+
+// Inquiry form (contact page). Works as a normal form post without JavaScript;
+// with JavaScript it submits in place and shows the result.
+const form = document.querySelector('[data-inquiry-form]');
+if (form) {
+  // Preselect the interest when arriving from a service link (?interest=Buying)
+  const interest = new URLSearchParams(location.search).get('interest');
+  const select = form.querySelector('select[name="interest"]');
+  if (interest && select) {
+    const key = interest.toLowerCase().slice(0, 5);
+    const match = [...select.options].find(o => o.text.toLowerCase().startsWith(key));
+    if (match) select.value = match.value;
+  }
+
+  const status = form.querySelector('.form-status');
+  const showStatus = (message, kind) => {
+    status.textContent = message;
+    status.dataset.kind = kind;
+    status.hidden = false;
+  };
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (form.hasAttribute('data-disabled')) return;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      showStatus(status.dataset.success, 'success');
+    } catch {
+      showStatus(status.dataset.error, 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
+}

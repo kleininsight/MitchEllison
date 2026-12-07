@@ -2,26 +2,31 @@
 layout: layouts/base.njk
 preloadImage: /assets/foothills-home.jpg
 ---
+{#- Homepage copy: _data/home.json (CMS: Pages > Homepage) -#}
     <section class="hero" aria-labelledby="hero-title">
       <img class="hero-image" src="/assets/foothills-home.jpg" alt="" width="1440" height="810" fetchpriority="high">
       <div class="hero-shade"></div>
       <div class="hero-content container">
-        <p class="eyebrow">Northern California Real Estate</p>
-        <h1 id="hero-title">Your next move.<br>A clearer path.</h1>
-        <p class="hero-description">Honest advice. Local perspective.<br>A plan built around your goals.</p>
-        <div class="hero-actions"><a class="button button-light" href="/services/#buy">Find Your Next Home</a><a class="button button-ghost" href="/services/#sell">Plan Your Sale</a></div>
+        <p class="eyebrow">{{ home.hero.eyebrow }}</p>
+        <h1 id="hero-title">{{ home.hero.heading | br | safe }}</h1>
+        <p class="hero-description">{{ home.hero.description | br | safe }}</p>
+        <div class="hero-actions">
+          {%- for b in home.hero.buttons %}<a class="button {{ 'button-light' if loop.first else 'button-ghost' }}" href="{{ b.url }}">{{ b.label }}</a>{% endfor -%}
+        </div>
       </div>
-      <p class="image-caption">Illustrative property imagery</p>
+      {%- if home.hero.caption %}
+      <p class="image-caption">{{ home.hero.caption }}</p>
+      {%- endif %}
     </section>
     <nav class="region-strip" aria-label="Counties we serve">
       {%- for area in collections.areas %}<a href="{{ area.url }}">{{ area.data.title }}</a>{% endfor %}<span>Bay Area Connections</span>
     </nav>
 
     <section class="services section-space container" aria-labelledby="services-title">
-      <p class="eyebrow centered">A move with purpose</p>
-      <h2 id="services-title" class="centered reveal">What does your next<br class="mobile-break"> chapter look like?</h2>
+      <p class="eyebrow centered">{{ home.services.eyebrow }}</p>
+      <h2 id="services-title" class="centered reveal">{{ home.services.heading | brMobile | safe }}</h2>
       <div class="service-grid service-grid-4">
-        {%- for s in services %}
+        {%- for s in services.items %}
         <article class="service-card reveal">
           <div class="card-image {{ s.image }}" aria-hidden="true"></div>
           <div class="card-body"><p class="card-number">0{{ loop.index }} / {{ s.label }}</p><h3>{{ s.title }}</h3><p>{{ s.summary }}</p><a class="text-link" href="/services/#{{ s.id }}">{{ s.cta }}</a></div>
@@ -31,24 +36,26 @@ preloadImage: /assets/foothills-home.jpg
     </section>
 
     <section class="approach" aria-labelledby="approach-title">
-      <div class="approach-image" role="img" aria-label="Oak trees and rolling foothills in warm evening light"></div>
+      <div class="approach-image" role="img" aria-label="{{ home.approach.imageAlt }}"></div>
       <div class="approach-content reveal">
-        <p class="eyebrow">Our approach</p><h2 id="approach-title">We listen first.<br>Then build the plan.</h2>
-        <p>Your goals shape the search, the strategy, and every recommendation along the way. Clear communication and dependable follow-through keep the next step in view.</p>
-        <ol class="steps"><li><span>01</span><div><h3>Understand your goals</h3><p>Your priorities, your timeline, your bigger picture.</p></div></li><li><span>02</span><div><h3>Evaluate the options</h3><p>Honest assessment. Clear tradeoffs. Informed decisions.</p></div></li><li><span>03</span><div><h3>Follow through</h3><p>A defined plan and consistent communication.</p></div></li></ol>
+        <p class="eyebrow">{{ home.approach.eyebrow }}</p><h2 id="approach-title">{{ home.approach.heading | br | safe }}</h2>
+        <p>{{ home.approach.text }}</p>
+        <ol class="steps">
+          {%- for step in home.approach.steps %}<li><span>0{{ loop.index }}</span><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></li>{% endfor -%}
+        </ol>
       </div>
     </section>
 
     <section class="region-section section-space container" aria-labelledby="region-title">
-      <div class="reveal"><p class="eyebrow">Rooted in the region</p><h2 id="region-title">From the Bay Area<br>to the Sierras.</h2></div>
+      <div class="reveal"><p class="eyebrow">{{ home.region.eyebrow }}</p><h2 id="region-title">{{ home.region.heading | br | safe }}</h2></div>
       <div class="region-copy reveal">
-        <p>City neighborhoods, foothill communities, and everything between. Your next move deserves a perspective that looks beyond the property line.</p>
+        <p>{{ home.region.text }}</p>
         <ul class="area-links">
           {%- for area in collections.areas %}
           <li><a href="{{ area.url }}"><strong>{{ area.data.title }}</strong><span>{{ area.data.summary }}</span></a></li>
           {%- endfor %}
         </ul>
-        <a class="text-link" href="/region/">Explore Our Region</a>
+        <a class="text-link" href="/region/">{{ home.region.linkLabel }}</a>
       </div>
     </section>
 
@@ -56,11 +63,13 @@ preloadImage: /assets/foothills-home.jpg
       <div class="container intro-inner reveal">
         <div class="intro-portrait" aria-hidden="true"><span>Portrait</span></div>
         <div>
-          <p class="eyebrow">Meet your agent</p>
+          <p class="eyebrow">{{ home.intro.eyebrow }}</p>
           <h2 id="intro-title">{{ site.agent }}</h2>
-          <p>Mitch works with buyers, sellers and investors across Northern California, built on trusted relationships, accountability and transparent execution.</p>
-          {% pending "About" %}Professional portrait and introduction to be supplied and approved by Mitch.{% endpending %}
-          <a class="text-link" href="/about/">About Mitch</a>
+          <p>{{ home.intro.text }}</p>
+          {%- if home.intro.pending %}
+          {% pending "About" %}{{ home.intro.pending }}{% endpending %}
+          {%- endif %}
+          <a class="text-link" href="/about/">{{ home.intro.linkLabel }}</a>
         </div>
       </div>
     </section>

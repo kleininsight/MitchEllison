@@ -7,7 +7,11 @@
   "noindex": true,
   "showPendingNotes": true,
   "shareImage": "assets/foothills-home.jpg",
-  "regions": ["Sacramento", "Placer", "El Dorado"],
+  "regions": [
+    "Sacramento",
+    "Placer",
+    "El Dorado"
+  ],
   "contact": {
     "phone": "",
     "email": ""
@@ -15,10 +19,16 @@
   "license": {
     "agentDre": "",
     "brokerage": "",
-    "brokerageDre": ""
+    "brokerageDre": "",
+    "equalHousing": false,
+    "disclosure": ""
   },
   "social": {
     "linkedin": "",
     "instagram": ""
+  },
+  "analytics": {
+    "provider": "none",
+    "id": ""
   }
 }

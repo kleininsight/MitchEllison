@@ -1,10 +1,11 @@
-{%- if page.url != "/contact/" %}
+{#- Copy: _data/cta.json (CMS: Pages > Call to Action band) -#}
+{%- if page.url != "/contact/" and not hideCta %}
 <section class="contact-section reveal" aria-labelledby="cta-title">
   <div class="container contact-inner">
-    <p class="eyebrow">Your goals. Our starting point.</p>
-    <h2 id="cta-title">Let’s talk about<br>what comes next.</h2>
-    <p>Buying, selling, or weighing your options?<br>Start with a conversation with {{ site.agent }}.</p>
-    <div class="cta-actions"><a class="button button-light" href="/contact/">Start the Conversation</a></div>
+    <p class="eyebrow">{{ cta.eyebrow }}</p>
+    <h2 id="cta-title">{{ cta.heading | br | safe }}</h2>
+    <p>{{ cta.text | br | safe }}</p>
+    <div class="cta-actions"><a class="button button-light" href="/contact/">{{ cta.buttonLabel }}</a></div>
   </div>
 </section>
 {%- endif %}

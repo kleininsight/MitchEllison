@@ -1,0 +1,15 @@
+{#-
+  Analytics. Settings: _data/site.json -> analytics (CMS: Site Settings).
+  provider "cloudflare": id = Cloudflare Web Analytics token (cookie-free, no consent banner needed)
+  provider "google":     id = GA4 measurement ID (G-XXXXXXX); sets cookies, so add a cookie notice first
+  Only loads on the public site (noindex off), so preview visits are not counted.
+-#}
+{%- set a = site.analytics %}
+{%- if a and a.id and not site.noindex %}
+{%- if a.provider == "cloudflare" %}
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ a.id }}"}'></script>
+{%- elif a.provider == "google" %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ a.id }}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ a.id }}');</script>
+{%- endif %}
+{%- endif %}

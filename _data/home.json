@@ -1,0 +1,39 @@
+{
+  "hero": {
+    "eyebrow": "Northern California Real Estate",
+    "heading": "Your next move.\nA clearer path.",
+    "description": "Honest advice. Local perspective.\nA plan built around your goals.",
+    "buttons": [
+      { "label": "Find Your Next Home", "url": "/services/#buy" },
+      { "label": "Plan Your Sale", "url": "/services/#sell" }
+    ],
+    "caption": "Illustrative property imagery"
+  },
+  "services": {
+    "eyebrow": "A move with purpose",
+    "heading": "What does your next\nchapter look like?"
+  },
+  "approach": {
+    "eyebrow": "Our approach",
+    "heading": "We listen first.\nThen build the plan.",
+    "text": "Your goals shape the search, the strategy, and every recommendation along the way. Clear communication and dependable follow-through keep the next step in view.",
+    "imageAlt": "Oak trees and rolling foothills in warm evening light",
+    "steps": [
+      { "title": "Understand your goals", "text": "Your priorities, your timeline, your bigger picture." },
+      { "title": "Evaluate the options", "text": "Honest assessment. Clear tradeoffs. Informed decisions." },
+      { "title": "Follow through", "text": "A defined plan and consistent communication." }
+    ]
+  },
+  "region": {
+    "eyebrow": "Rooted in the region",
+    "heading": "From the Bay Area\nto the Sierras.",
+    "text": "City neighborhoods, foothill communities, and everything between. Your next move deserves a perspective that looks beyond the property line.",
+    "linkLabel": "Explore Our Region"
+  },
+  "intro": {
+    "eyebrow": "Meet your agent",
+    "text": "Mitch works with buyers, sellers and investors across Northern California, built on trusted relationships, accountability and transparent execution.",
+    "linkLabel": "About Mitch",
+    "pending": "Professional portrait and introduction to be supplied and approved by Mitch."
+  }
+}
