@@ -3,7 +3,7 @@
 backend:
   name: github
   repo: kleininsight/MitchEllison
-  branch: main
+  branch: phase1/eleventy-setup  # switch to main at launch, after merging
 
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
